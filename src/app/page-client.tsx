@@ -3,6 +3,7 @@
 import * as React from 'react'
 import { useState, useEffect } from 'react'
 import dynamic from 'next/dynamic'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
@@ -3247,8 +3248,14 @@ export default function Home({
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5, delay: 0.15, ease: 'easeOut' }}
       >
-        <div className="mx-auto max-w-[1440px] px-4 text-center text-xs text-muted-foreground lg:px-6">
-          NeutralWire
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-3 px-4 text-center text-xs text-muted-foreground lg:px-6">
+          <span>NeutralWire</span>
+          <Link href="/stats" className="hover:underline">
+            Stats
+          </Link>
+          <Link href="/privacy" className="hover:underline">
+            Privacy
+          </Link>
         </div>
       </motion.footer>
 
