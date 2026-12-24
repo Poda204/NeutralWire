@@ -78,6 +78,14 @@ The build requires `VAPID_PRIVATE_KEY` in the environment. Type errors and lint 
 4. CI runs install, lint, typecheck and build on every pull request.
 5. A maintainer will review. Do not force-push after review starts unless asked.
 
+## Troubleshooting
+
+- `bun run build` fails with a `VAPID_PRIVATE_KEY` error → generate a throwaway key with `node scripts/generate-vapid.js` and export `VAPID_PRIVATE_KEY` (also set `DATABASE_URL` if needed, matching `.github/workflows/ci.yml`).
+- Server routes that read Firebase return empty data locally → set `FIREBASE_SERVICE_ACCOUNT`, `FIREBASE_SERVICE_ACCOUNT_BASE64`, or `GOOGLE_APPLICATION_CREDENTIALS` in `.env`.
+- Admin routes (`/debug`, admin APIs) return `401` → set `ADMIN_PASSWORD_HASH` to the SHA-256 hex digest of your password (admin auth fails closed when unset).
+- Port `3000` is already in use → stop the process using port `3000` or start the dev server on another port (`bun run dev -- -p 3001`).
+- `bunx tsc --noEmit` fails to resolve the local binary or Windows wrapper → run `node ./node_modules/typescript/bin/tsc --noEmit` after `bun install`.
+
 ## Report a security issue
 
 Do not open a public issue. Follow [SECURITY.md](SECURITY.md).
