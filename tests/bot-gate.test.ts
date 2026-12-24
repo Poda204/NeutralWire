@@ -10,6 +10,10 @@ describe('isBotRequest', () => {
       'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.1.1 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)',
       'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/124.0.0.0 Safari/537.36',
       'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.0; +https://openai.com/gptbot)',
+      'Mozilla/5.0 (compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)',
+      'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Selenium/4.0 Chrome/131.0.0.0 Safari/537.36',
+      'python-requests/2.32.3',
+      'Scrapy/2.11.2 (+https://scrapy.org)',
     ]
 
     for (const ua of botAgents) {

@@ -31,7 +31,7 @@ import {
   firebaseReadShallow,
   firebaseWrite,
 } from '@/lib/firebase-server'
-import { labelForMonth, monthKey, readCount } from '@/lib/stats-format'
+import { isSameOriginVisit, labelForMonth, monthKey, readCount } from '@/lib/stats-format'
 
 export { labelForMonth, monthKey, readCount }
 
@@ -152,7 +152,9 @@ export async function recordVisit(
 ): Promise<PublicStats> {
   const month = monthKey(now)
   try {
-    if (isBotRequest(req)) return await readSummary(month)
+    if (isBotRequest(req) || !isSameOriginVisit(req)) {
+      return await readSummary(month)
+    }
 
     const forwarded = header(req, 'x-forwarded-for')
     const ip = (forwarded.split(',')[0] || header(req, 'x-real-ip')).trim()

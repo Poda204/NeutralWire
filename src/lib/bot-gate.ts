@@ -44,7 +44,7 @@ import { NextResponse } from 'next/server'
 // classifySource 'bot' family plus the headless/preview renderers whose
 // fetches cost the same function CPU.
 const BOT_GATE_UA =
-  /googlebot|google-inspectiontool|apis-google|bingbot|slurp|duckduckbot|yandexbot|baiduspider|facebookexternalhit|facebookbot|twitterbot|linkedinbot|semrushbot|ahrefsbot|mj12bot|petalbot|dotbot|applebot|applebot-extended|gptbot|chatgpt-user|claudebot|claude-web|ccbot|perplexitybot|bytespider|amazonbot|discordbot|discordapp|slackbot|slack-url-probe|telegrambot|whatsapp|embedly|vkshare|skypeuripreview|jetbot|headlesschrome|lighthouse|puppeteer|playwright|phantomjs|screaming frog|sitebulb|seobility|zgrab|whatweb|serpstatbot|dataforseo|ionico|spider|crawl/i
+  /googlebot|google-inspectiontool|apis-google|bingbot|slurp|duckduckbot|yandexbot|baiduspider|facebookexternalhit|facebookbot|twitterbot|linkedinbot|semrushbot|ahrefsbot|mj12bot|petalbot|dotbot|applebot|applebot-extended|gptbot|chatgpt-user|oai-searchbot|claudebot|claude-web|ccbot|perplexitybot|bytespider|amazonbot|meta-externalagent|duckassistbot|mistralai-user|discordbot|discordapp|slackbot|slack-url-probe|telegrambot|whatsapp|embedly|vkshare|skypeuripreview|jetbot|diffbot|archive\.org_bot|ia_archiver|scrapy|headlesschrome|lighthouse|puppeteer|playwright|phantomjs|selenium|webdriver|cypress|nightmare|slimerjs|casperjs|python-requests|python-urllib|httpx\/|aiohttp\/|screaming frog|sitebulb|seobility|zgrab|whatweb|serpstatbot|dataforseo|ionico|spider|crawl/i
 
 /**
  * True when the request comes from a crawler bot. An absent UA is NOT
